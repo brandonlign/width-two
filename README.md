@@ -15,9 +15,10 @@ $$
 [t]\,\Omega_Q(t)=-\frac{2098}{3179576907}.
 $$
 
-The linear coefficient is the only negative one. A second construction gives a 61-element counterexample: let $P$
-consist of two chains $A_1<\dots<A_{28}$ and $B_1<\dots<B_{33}$ with the
-relations $A_1<B_{27}$ and $A_5<B_{33}$. Then
+The linear coefficient is the only negative one. A second construction gives
+a 61-element counterexample: let $P$ consist of two chains
+$A_1<\dots<A_{28}$ and $B_1<\dots<B_{33}$ with the relations $A_1<B_{27}$ and
+$A_5<B_{33}$. Then
 
 $$
 [t]\,\Omega_P(t)=-\frac{233}{872541560}.
