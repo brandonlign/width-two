@@ -124,7 +124,8 @@ $[t]\,\Omega_{P_m}(t)<0$ for every $m\ge35$, and
 \end{theorem}
 
 Within the family $P(m,k,r,h)$ defined in Section~\ref{sec:counterexample}, the
-smallest counterexample has $61$ elements (Remark~\ref{rem:smallest}). The
+smallest member with a negative linear coefficient has $61$ elements
+(Remark~\ref{rem:smallest}). The
 smallest counterexample we know is the $43$-element poset $Q$ of
 Theorem~\ref{thm:small}. Whether a smaller width-two counterexample exists
 remains open.
@@ -242,7 +243,10 @@ bipartite graph between the two chains. A set of cells is an
 strictly increase.
 
 The following lemma translates descent counts into increasing matchings on the
-board.
+board. It is equivalent to the identification of the descent polynomial of a
+width-two poset with the non-nesting rook polynomial of its skew shape due to
+Alexandersson and Jal~\cite[Corollary~5.8]{AJ}; we include a short proof in our
+notation.
 
 \begin{lemma}\label{lem:matchings}
 With the natural labeling given by the earliest linear extension, $h_j$ is the
@@ -363,8 +367,8 @@ the denominator is $\tfrac{2}{3}m^4+O(m^3)$, the displayed formula gives the
 claimed limit.
 \end{proof}
 
-The same formula is positive for $5\le m\le34$, so $m\ge35$ is the exact range
-of counterexamples in this one-parameter family.
+The same formula is positive for $5\le m\le34$, so the linear coefficient of
+$P_m$ is negative exactly when $m\ge35$.
 
 \begin{remark}\label{rem:smallest}
 Because Proposition~\ref{prop:W} expresses $\lin\bigl(P(m,k,r,h)\bigr)$ as a
@@ -824,6 +828,11 @@ Resource~1 and at \url{https://github.com/brandonlign/width-two}. No other data
 were used.
 
 \begin{thebibliography}{9}
+
+\bibitem{AJ}
+P.~Alexandersson and A.~Jal, \emph{Rook matroids and log-concavity of
+$P$-Eulerian polynomials}, preprint (2024).
+\href{https://arxiv.org/abs/2410.00127}{arXiv:2410.00127}.
 
 \bibitem{CPP}
 S.~H. Chan, I.~Pak, and G.~Panova,

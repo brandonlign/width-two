@@ -27,7 +27,8 @@ $$
 In the skew-shape language of the conjecture, $P$ is $R_{\lambda/\mu}$ with
 $\lambda=(33^{28})$ and $\mu=(7,1,1,1,1)$. Removing the hook $(5,1,1,1,1)$
 from an $m\times m$ square gives a counterexample for every $m\ge35$. Among
-the two-relation posets $P(m,k,r,h)$ of the paper, 61 elements is the minimum.
+the two-relation posets $P(m,k,r,h)$ of the paper, the smallest with a negative
+linear coefficient has 61 elements.
 
 The paper also proves nonnegativity for three classes of width-two posets:
 series-parallel posets, posets covered by two chains one of which has at most
