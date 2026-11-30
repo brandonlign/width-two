@@ -157,7 +157,7 @@ from~\cite[Remark~7.3]{FMP}, whose incomparability graphs are paths
 (Corollary~\ref{cor:zigzag}).
 
 \subsection*{Methods}
-Every proof in this paper reduces to the linear coefficient. Ferroni, Morales,
+All of our arguments work with the linear coefficient. Ferroni, Morales,
 and Panova showed that if a family of posets is closed under taking order
 ideals (downward-closed subsets) and filters (upward-closed subsets), then
 nonnegativity of the linear coefficient across the family implies nonnegativity
@@ -263,7 +263,7 @@ Conversely, any increasing matching determines a unique linear extension. Set
 each marked index to its marked value, and recover every unmarked value greedily
 via $x_i=\max(l_i,x_{i-1})$. Monotonicity of the endpoints and of the marked
 cells ensures that this sequence is weakly increasing and stays within the
-endpoint bounds, and its descents occur precisely at the marked cells.
+endpoint bounds. Its descents occur precisely at the marked cells.
 \end{proof}
 
 By \eqref{eq:linear} and Lemma~\ref{lem:matchings}, the linear coefficient of a
@@ -436,9 +436,8 @@ which counts the shuffles satisfying $A_{13}<B_{18}$.
 Among these shuffles, the relation $A_1<B_{17}$ fails if and only if $B_{17}$
 precedes $A_1$. In that case, every element before $A_1$ is a $B$-element, so
 the first descent is $B_j,A_1$ with $j\ge17$. Since $A_{13}<B_{18}$ holds, we
-must have $j=17$, and hence $i_1=1$ and $j_1=17$. Because both sequences are
-strictly increasing and the first count cannot exceed the second, this forces
-$a=b=1$. Thus the remaining $d-1$ indices $i_s$ exceed $13$, and the remaining
+must have $j=17$, and hence $i_1=1$ and $j_1=17$. Then $b=1$, since
+every later $j_s$ exceeds $17$, and $a=1$, because $i_1=1$ and $a\le b$. Thus the remaining $d-1$ indices $i_s$ exceed $13$, and the remaining
 $j_s$ exceed $17$. There are $\binom9{d-1}\binom4{d-1}$ such shuffles for
 $d\ge1$, and none for $d=0$. Subtracting these invalid shuffles
 gives~\eqref{eq:Qh}. Finally, since there are only $21$ $B$-elements, we have
@@ -585,9 +584,9 @@ Sort the $2k$ endpoints $l_1,\dots,l_k,u_1,\dots,u_k$, breaking ties
 consistently with the weak monotonicity of the two sequences and with
 $l_i\le u_i$. This partitions $[0,m]$ into $2k+1$ nonnegative integer gaps.
 Call each such ordering of the endpoints a \emph{chamber}. Within a fixed
-chamber, $h_j$ is a polynomial of total degree at most $j$ in the gap sizes:
-one assigns each mark to a gap and chooses the ordered marks within each gap by
-a binomial coefficient in its size. Consequently,
+chamber, $h_j$ is a polynomial of total degree at most $j$ in the gap sizes.
+Indeed, assign each mark to a gap; the marks within a gap are then chosen by a
+binomial coefficient in its size. Consequently,
 \[
  (m+1)N(N-1)_{\underline k}\,\lin(P)
  =(m+1)\sum_j(-1)^j j!\,h_j\,(N-1-j)_{\underline{k-j}}
