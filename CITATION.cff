@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using the results or verification code."
+title: "Signs and roots of order polynomials of width-two posets"
+type: software
+authors:
+  - family-names: Li
+    given-names: Brandon
+    email: brandon.li.gn@gmail.com
+    affiliation: "Great Neck, New York, USA"
+  - family-names: Rahmani
+    given-names: Rayan A.
+    email: rayanrahmani2028@u.northwestern.edu
+    affiliation: "Northwestern University"
+repository-code: "https://github.com/brandonlign/width-two"
+license: MIT
+keywords:
+  - order polynomial
+  - width-two poset
+  - Ehrhart positivity
+  - positive roots
+  - linear extensions
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Li
+      given-names: Brandon
+    - family-names: Rahmani
+      given-names: Rayan A.
+  title: "Signs and roots of order polynomials of width-two posets"
+  year: 2026
+  url: "https://github.com/brandonlign/width-two/blob/main/paper/main.pdf"

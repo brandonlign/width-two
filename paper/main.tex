@@ -1,0 +1,575 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\hypersetup{pdftitle={Signs and roots of order polynomials of width-two posets},pdfauthor={Brandon Li and Rayan A. Rahmani}}
+\title[Order polynomials of width-two posets]{Signs and roots of order polynomials\\ of width-two posets}
+\author{Brandon Li}
+\address{Independent researcher, Great Neck, New York, USA}
+\email{brandon.li.gn@gmail.com}
+\author{Rayan A. Rahmani}
+\address{Northwestern University, Evanston, Illinois, USA}
+\email{rayanrahmani2028@u.northwestern.edu}
+\subjclass[2020]{06A07, 05A15, 52B20}
+\keywords{order polynomial, width-two poset, Ehrhart positivity, positive roots, linear extensions}
+
+\date{}
+\thanks{Correspondence to Brandon Li, \texttt{brandon.li.gn@gmail.com}.}
+\begin{document}
+
+\begin{abstract}
+We study the signs of the coefficients of order polynomials of width-two posets in terms of the number of comparable pairs between the two chains, including all pairs forced by transitivity. With at most seven such pairs every coefficient is nonnegative, whereas eight can produce arbitrarily long initial runs of negative coefficients, and we classify the two exceptional patterns up to symmetry. For any fixed bound on the number of pairs, the negative coefficients of every sufficiently large poset form at most one interval of degrees, and hence the order polynomial has at most two positive real roots, counted with multiplicity. We construct connected examples attaining this bound with two simple roots in $(0,1)$. Under any such bound, the Ehrhart polynomial of the order polytope also has strictly positive coefficients for all sufficiently large sizes. The proofs count increasing matchings that meet deleted cells of a rectangle.
+\end{abstract}
+\maketitle
+\begin{center}\small
+Brandon Li, Independent researcher, Great Neck, New York, USA\\
+Rayan A. Rahmani, Northwestern University, Evanston, Illinois, USA
+\end{center}
+
+\section{Introduction}
+
+For a finite poset $P$, the order polynomial $\Omega_P(t)$ counts weakly order-preserving maps $P\to\{1,\ldots,t\}$ at each positive integer $t$. Its unit shift $E_P(t)=\Omega_P(t+1)$ is the Ehrhart polynomial of the order polytope~\cite{Stanley}. When the poset is the disjoint union of two chains of lengths $m$ and $k$, the order polynomial is
+\[
+ \Omega_P(t)=\binom{t+m-1}{m}\binom{t+k-1}{k}.
+\]
+In this case every coefficient is nonnegative and every root is a nonpositive integer, and we study how both properties change when comparisons are introduced between the two chains.
+
+A poset has width two if its largest antichain has size two. Ferroni, Morales and Panova~\cite[Conjecture~7.1]{FMP} asked whether every width-two poset has an order polynomial with nonnegative coefficients. Consider two chains
+\[
+ A_1<\dots<A_{22},\qquad B_1<\dots<B_{21}
+\]
+together with the two additional relations $A_1<B_{17}$ and $A_{13}<B_{18}$. Writing $[t^d]f(t)$ for the coefficient of $t^d$ in a polynomial $f(t)$, the resulting poset $Q$ has linear coefficient
+\[
+ [t]\Omega_Q(t)=-\frac{2098}{3179576907}.
+\]
+All higher coefficients are positive. The two relations force $1+13\cdot4=53$ comparable pairs between the chains, which raises the question of how few such pairs suffice for a negative coefficient. We also ask how many coefficients can become negative when the number of pairs is kept fixed while the chains grow.
+
+Fix a decomposition of a width-two poset into chains $A_1<\cdots<A_m$ and $B_1<\cdots<B_k$, and write $N=m+k$. A \emph{cross-chain pair} is a comparable pair with one element in each chain. We count all such pairs in the transitive closure of the chain orders and the specified relations, so the single relation $A_a<B_{k-b+1}$, for instance, gives $ab$ cross-chain pairs. The count can depend on the decomposition.
+
+\begin{theorem}\label{th:main}
+With at most seven cross-chain pairs, every coefficient of $\Omega_P$ is
+nonnegative. With eight pairs, the only patterns that can give a negative
+coefficient, up to exchanging the chains and reversing the order, are
+\begin{equation}\label{eq:hooks}
+ A_a<B_k,\qquad A_1<B_{k-b+1},\qquad (a,b)=(5,4)\ \text{or}\ (6,3).
+\end{equation}
+For either pattern and any $r\ge1$, all sufficiently large equal chain
+lengths give
+\[
+ [t^d]\Omega_P(t)<0\quad(1\le d\le r),\qquad
+ [t^d]E_P(t)>0\quad(0\le d\le N).
+\]
+\end{theorem}
+
+When the two chains have equal length, the hook $(a,b)=(5,4)$ gives a negative linear coefficient precisely when each chain has length at least $54$, and $(6,3)$ does so precisely when each has length at least $139$.
+
+Ferroni, Morales and Panova~\cite[Section~8.6]{FMP} also asked how many roots an order polynomial can have in $(0,1)$. Koide~\cite{Koi} realises every finite count for unrestricted posets using disjoint unions of height-three posets.
+
+For a bounded number of cross-chain pairs, we show that for all sufficiently large $N$ the negative coefficients, if there are any, occupy a single interval of degrees. The coefficient sequence therefore changes sign at most twice, however long this interval becomes, and Descartes' rule of signs then bounds the number of positive roots.
+
+\begin{theorem}\label{th:roots}
+For each nonnegative integer $s_0$ there is an $N_0$ such that if
+$P$ has at most $s_0$ cross-chain pairs and $N\ge N_0$, the coefficients
+of $\Omega_P$ have at most two sign changes, ignoring zeros.
+In particular, $\Omega_P$ has at most two positive real roots, counted
+with multiplicity. For $s_0=27{,}101$ there are connected width-two
+examples of every sufficiently large size with two simple roots in $(0,1)$.
+\end{theorem}
+
+All three root counts, zero, one and two, occur for connected width-two posets, where connected means that the comparability graph joining comparable elements is connected. A single cross-chain pair gives zero positive roots, the hooks above give one positive root on sufficiently long equal chains, and Section~\ref{sec:tworoots} constructs examples with two positive roots using three generating relations. The number $27{,}101$ counts the cross-chain pairs in that construction, and we do not claim that it is minimal.
+
+The signs also depend on the relative lengths of the two chains. If $m/N\to x\in(0,1)$, then the rescaled linear coefficient $N^2[t]\Omega_P(t)$ for the two relations in~\eqref{eq:hooks} with arbitrary arm lengths $a,b$ converges to
+\[
+ a x^{a-1}+b(1-x)^{b-1}-1.
+\]
+At $x=1/2$, this limit equals $-3/16$ and $-1/16$ for the two patterns in Theorem~\ref{th:main}. We derive the corresponding limit formula for arbitrary fixed diagrams in Section~\ref{sec:limit}. Whenever this limit is negative, the number of negative coefficients grows on the scale of $\log\log N$, and after the initial run of negative coefficients there is at most one zero before all remaining coefficients are positive. To obtain two positive roots, we choose the chain-length ratio close to a zero of the limiting polynomial. Finally, the same calculation explains how to extend $Q$ to a counterexample at every size $N\ge43$.
+
+\begin{figure}[ht]
+\centering
+\newcommand{\sqcell}{\rule{6pt}{6pt}\kern1pt}
+\newcommand{\fivecells}{\sqcell\sqcell\sqcell\sqcell\sqcell}
+\newcommand{\longrow}{\fivecells\fivecells\sqcell\sqcell\sqcell}
+\newcommand{\cellrow}[1]{\hbox{#1}\kern1pt}
+\begin{tabular}{ccc}
+\makebox[.23\linewidth]{\vbox{\offinterlineskip
+ \cellrow{\fivecells}\cellrow{\sqcell}\cellrow{\sqcell}\cellrow{\sqcell}}}&
+\makebox[.23\linewidth]{\vbox{\offinterlineskip
+ \cellrow{\fivecells\sqcell}\cellrow{\sqcell}\cellrow{\sqcell}}}&
+\makebox[.32\linewidth]{\vbox{\offinterlineskip
+ \cellrow{\longrow}\cellrow{\longrow}\cellrow{\longrow}\cellrow{\longrow}\cellrow{\sqcell}}}\\[3pt]
+$(5,1,1,1)$ & $(6,1,1)$ & $(13,13,13,13,1)$
+\end{tabular}
+\caption{Each square represents one comparison $A_p<B_{k-q+1}$, with $p$ read
+from the left and $q$ from the top. The two eight-pair exceptions and
+the diagram of $Q$ each require only two generating relations.}
+\label{fig:patterns}
+\end{figure}
+
+\subsection*{Related work}
+Badalov~\cite{Bad} studied a 61-element example and an infinite family of width-two posets with a negative linear coefficient. Koide~\cite{Koi} gave another example of size 43 and determined the sign of its linear coefficient throughout a two-chain family. Correia~\cite{Cor} found a different 43-element example, reported minimality at 43 among posets with at most two generating cross-comparisons, excluded every width-two counterexample with at most 17 elements, and proved Ehrhart positivity for a family of counterexamples at sufficiently large chain lengths. Correia also proved positivity for shifted skew shapes and ordinary periodic skew diagrams, settling the other two parts of~\cite[Conjecture~1.5]{FMP}.
+
+A bound on the number of generating relations alone does not bound the number of cross-chain pairs. Our main results instead concern posets with a bounded number of cross-chain pairs, and give the threshold in Theorem~\ref{th:main} and the root bound in Theorem~\ref{th:roots}. Our coefficient estimate extends the comparison with the unrestricted rectangle used in~\cite{Cor} to arbitrary fixed patterns. For the family in~\cite[Theorem~1(ii)]{Cor}, Proposition~\ref{prop:cell} gives Ehrhart positivity for every admissible chain length $n\ge10$, extending the range $n\ge50{,}000$ proved there.
+
+
+\section{Counting the missing matchings}\label{sec:board}
+In this section we encode a width-two poset as a board, obtained by deleting two corner diagrams from a rectangle. We then express its order polynomial through increasing matchings on the board and bound the degree of the rescaled linear coefficient as a polynomial in the chain lengths.
+
+Index the rows $1,\ldots,k$ by the $B$-chain and the columns $1,\ldots,m$ by the $A$-chain. Starting from the full rectangle, delete every cell corresponding to a comparable cross-chain pair. Up to the choice of axes, the remaining board is the incomparability diagram appearing in the description of $R_{\lambda/\mu}$ in~\cite[Section~7.1]{FMP}.
+
+Let $L_q$ be the number of elements of the $A$-chain below $B_{k-q+1}$, and let $U_q$ be the number of elements of the $A$-chain above $B_q$. After trailing zeros are removed, these sequences are integer partitions. Thus a cell $(p,q)$ of $L$ represents the comparison $A_p<B_{k-q+1}$, whereas a cell $(p,q)$ of $U$ represents $B_q<A_{m-p+1}$; in each case $p$ is the column index and $q$ is the row index measured from the corresponding corner. Allowing missing parts to be zero, the remaining board consists of the row intervals
+\[
+ \ell_i<j\le u_i,\qquad \ell_i=L_{k-i+1},\qquad u_i=m-U_i.
+\]
+
+Both endpoints increase weakly with the row index. Conversely, any two such diagrams fitting inside the rectangle and satisfying $\ell_i\le u_i$ for every row define a valid poset. Indeed, a path $A_j<B_i<A_{j'}$ forces $j<j'$, and a path $B_i<A_j<B_{i'}$ forces $i<i'$ by monotonicity, while all relations implied by moving along either chain are already included in the partition shapes. We write $s=|L|+|U|$ for the total number of cross-chain pairs.
+
+An \emph{increasing matching} on the board is a set of cells whose column indices increase strictly when arranged in order of strictly increasing row indices. Write $h_j$ for the number of increasing matchings of size $j$. By the descent interpretation of Alexandersson and Jal~\cite[Corollary~5.8]{AJ} together with the standard order-polynomial expansion~\cite[Theorem~3.15.8]{EC}, we have
+\begin{equation}\label{eq:desc}
+ \Omega_P(t)=\sum_{j\ge0} h_j\binom{t+N-1-j}{N}.
+\end{equation}
+
+This identity can also be seen directly by encoding a shuffle of the two chains by the numbers $x_i$ of elements of the $A$-chain placed before $B_i$. A shuffle is a linear extension precisely when $x_i$ is weakly increasing and satisfies $\ell_i\le x_i\le u_i$. If we label the elements of the poset in the order of the minimal shuffle $x_i=\ell_i$, then descents occur precisely before those elements $B_i$ for which $x_i>\max(x_{i-1},\ell_i)$, where we set $x_0=0$. Marking the cell in row $i$ and column $x_i$ for each descent produces an increasing matching on the board. Conversely, given any increasing matching on the board, placing the prescribed values at the marked rows and taking $x_i=\max(x_{i-1},\ell_i)$ elsewhere recovers a unique linear extension. Ordering a weakly order-preserving map by value and breaking ties by increasing label assigns it to a unique linear extension whose value sequence must rise strictly at each descent, yielding the binomial coefficient in~\eqref{eq:desc}.
+
+Write $R$ for the disjoint union of the two chains. On the full rectangle, choosing rows and columns independently yields
+\[
+ D_j=\binom mj\binom kj-h_j,
+ \qquad
+ \Omega_P(t)=\Omega_R(t)-\sum_{j\ge1}D_j\binom{t+N-1-j}{N}.
+\]
+Here $D_j$ counts increasing matchings in the full rectangle that meet at least one deleted cell. Assume $s>0$ and set $D=\max(p+q-1)$ over all deleted cells in corner coordinates. An increasing matching passing through $(p,q)$ has at most $p-1$ entries on one side of it and at most $q-1$ entries on the other, so $D_j=0$ for $j>D$; in particular, $D\le s$. Write $c(P)=[t]\Omega_P(t)$ for the linear coefficient and $\fall{v}{r}=v(v-1)\cdots(v-r+1)$ for the falling factorial. Because $\Omega_R$ is divisible by $t^2$, extracting linear terms gives
+\begin{equation}\label{eq:numer}
+ T(m,k):=\fall{N}{D+1}c(P)
+   =\sum_{j=1}^D(-1)^{j-1}j!D_j\fall{N-j-1}{D-j}.
+\end{equation}
+The multiplier on the left is positive because $D\le N-1$.
+
+To reduce the sign check for infinitely many chain lengths to a finite integer calculation, we next bound the polynomial degree of this rescaled linear coefficient once the two corner diagrams are fixed.
+
+\begin{lemma}\label{lem:degree}
+Fix $L,U$. Write $M=L_1+U_1$ and $K=\ell(L)+\ell(U)$, where
+$\ell$ denotes the number of parts. For $m\ge M$, $k\ge K$, the
+quantity $T(m,k)$ is a polynomial of total degree at most $D-1$.
+If $m<M$ is fixed and the diagrams fit separately, the same degree
+bound holds in $k\ge K$, and likewise with the coordinates exchanged.
+\end{lemma}
+\begin{proof}
+Mark the first $L_1$ columns and the last $U_1$ columns, as well as the first $\ell(U)$ rows and the last $\ell(L)$ rows. An increasing matching is uniquely specified by its sorted set of column indices and its sorted set of row indices. Once its choices among the marked indices are fixed, the remaining unmarked choices come from a single middle interval on each axis, so whether the matching meets a deleted cell depends only on its marked choices and not on the actual positions of its unmarked choices.
+
+Now suppose the matching meets a deleted cell. If a deleted cell of $L$ occurs, then all earlier columns and all later rows are marked; for a deleted cell of $U$, the roles are reversed. Consequently, at most $j-1$ choices in total can be unmarked. For each fixed choice of marked indices, the number of ways to select the unmarked indices is $\binom{m-M}{v}\binom{k-K}{w}$ with $v+w\le j-1$. Summing over all valid marked choices bounds the total degree of $D_j$ by $j-1$. In a strip with one chain length fixed, mark all indices along that axis and apply the same argument to the remaining axis. Substituting these bounds into~\eqref{eq:numer} gives the result.
+\end{proof}
+
+\section{The threshold of eight pairs}\label{sec:eight}
+For a fixed number of cross-chain pairs there are only finitely many pairs of diagrams, yet infinitely many admissible chain lengths. In this section we use Lemma~\ref{lem:degree} and Newton finite differences to prove that, for one to eight cross-chain pairs, the linear coefficient is positive outside the hooks in~\eqref{eq:hooks}. Induction on the size of the poset then gives nonnegativity in every degree, and a direct calculation gives sharpness for the two exceptional hooks.
+
+\begin{proposition}\label{prop:threshold}
+For $1\le s\le8$, outside the hooks in~\eqref{eq:hooks} and their
+symmetries, $c(P)>0$ for all admissible chain lengths.
+\end{proposition}
+\begin{proof}
+Enumerate all ordered pairs of partitions $(L,U)$ of total size $s$, and discard the exceptional cases in which one partition is empty and the other is $(5,1,1,1)$, $(6,1,1)$ or either transpose. Set $d=D-1$. On the quadrant $m\ge M$, $k\ge K$, introduce the two substitutions
+\[
+ (m,k)=(M+x+y,K+y)\quad\text{or}\quad(M+y,K+x+y).
+\]
+As $x,y\ge0$ range over nonnegative integers, these two regions cover the entire quadrant. For each substitution, write $f(x,y)=T(m,k)$. Bivariate Newton interpolation gives
+\begin{equation}\label{eq:newton}
+ f(x,y)=\sum_{a+b\le d}\Delta_x^a\Delta_y^b f(0,0)
+                          \binom xa\binom yb,
+\end{equation}
+where $\Delta_x f(x,y)=f(x+1,y)-f(x,y)$ and similarly for $y$. Evaluating all coefficients requires only the values of the polynomial at lattice points with $x+y\le d$. On each strip with $\max(1,L_1,U_1)\le m<M$ and $k\ge K$, we use the analogous univariate Newton expansion in $k-K$, and we treat the symmetric strip in the same way. Finally, for the finite box $m<M$, $k<K$, we check directly each pair of chain lengths for which the diagrams fit inside the rectangle and the row intervals are valid.
+
+For reproducibility, we state the complete dynamic programming rule used to evaluate $D_j$ in this calculation. Initialise $v_0(z)=1$ and $v_x(z)=0$ for $1\le x\le m$. At each row $i$, simultaneously update
+\[
+ v_x(z)\longleftarrow v_x(z)+z\sum_{y=0}^{x-1}v_y(z)
+                 \quad (\ell_i<x\le u_i).
+\]
+This step appends a cell to every increasing matching ending in an earlier column. After the last row is processed, subtract $[z^j]\sum_xv_x(z)$ from $\binom mj\binom kj$ to obtain the missing count. We then apply~\eqref{eq:numer} and compute the differences in~\eqref{eq:newton} by successive subtraction.
+
+\begin{table}[ht]
+\centering
+\caption{Exact checks for Proposition~\ref{prop:threshold}. The last
+column counts all Newton coefficients and individual point values.}
+\label{tab:certificate}
+\begin{tabular}{rrrrrr}
+\hline
+$s$ & Patterns & Regions & Strips & Points & Entries \\
+\hline
+1&2&4&0&0&4\\
+2&5&10&2&0&28\\
+3&10&20&8&0&100\\
+4&20&40&22&2&290\\
+5&36&72&52&8&704\\
+6&65&130&112&29&1635\\
+7&110&220&224&72&3372\\
+8&177&354&428&178&6468\\
+\hline
+\end{tabular}
+\end{table}
+
+In every row of Table~\ref{tab:certificate}, every entry is nonnegative, and every constant term and individual point value is strictly positive. The script \path{checks/threshold.py} performs this enumeration and independently checks every evaluation by counting chains of order ideals. Since the binomial basis is nonnegative on nonnegative integers, this establishes the claim.
+\end{proof}
+
+We now lift positivity of the linear coefficient to nonnegativity of all coefficients. Passing to an order ideal or a filter can only reduce or preserve $s$. If $s$ is unchanged, then every cross-chain pair and its relative order on the two chains survive, so any removed element has no cross-chain comparison and deleting it leaves both corner diagrams unchanged. Consequently, the eight-pair exceptions cannot arise as an order ideal or filter of a nonexceptional pattern of size at most eight. When $s=0$, the order polynomial is a product of two chain polynomials, and a single chain also has nonnegative coefficients. Proposition~\ref{prop:threshold} therefore implies nonnegativity in every degree by~\cite[Theorem~3.4]{FMP}: splitting weakly order-preserving maps at a threshold value and differentiating gives
+\[
+ \Omega'_P(t)=\sum_{I\ne\varnothing}c(I)\Omega_{P\setminus I}(t),
+\]
+where $I$ runs over all nonempty order ideals, and induction on the size of the poset suffices.
+
+\subsection*{Sharpness}
+For equal chain lengths $m=k=h$, the sign changes of the two exceptional hooks can be checked directly by hand. Each row of the array below lists the forward differences of $T(h,h)$ from $h=a$ up to order $D-1$, computed from the row recurrence above with $a\le h\le a+D-1$:
+\[
+\begin{array}{c|rrrrrr}
+(a,b)&T&\Delta T&\Delta^2 T&\Delta^3 T&\Delta^4 T&\Delta^5 T\\ \hline
+(5,4)&1200&2760&2424&648&-72&\\
+(6,3)&30960&58320&57600&28512&5232&-240
+\end{array}
+\]
+In either row, all entries except the last are positive while the leading difference is negative. Dividing the Newton expansion by $\binom{h-a}{D-1}$ for $h-a\ge D-1$ therefore produces a strictly decreasing function of the integer $h$, because every lower binomial divided by this leading binomial decreases. The earlier values are positive, and direct substitution locates the unique sign changes between 53 and 54, and between 138 and 139, respectively. For example, at $h=54$ the first hook gives
+\[
+ [t]\Omega_P(t)=-4573/19135541880.
+\]
+
+\section{Signs and roots for a bounded number of pairs}\label{sec:limit}
+
+To prove Theorem~\ref{th:roots}, we separate the analysis of low and high degrees. In low degrees, multiplying each coefficient by a suitable positive factor produces a strictly convex sequence for all sufficiently large $N$ when $\min(m,k)\ge\sqrt N$. In high degrees, once the contribution of the full rectangle dominates the missing-matching corrections in a single degree, it continues to dominate in every higher degree. Together, these facts force any negative coefficients to form a single contiguous interval. We first compute the limit of the rescaled linear term; whenever this limit is nonzero, its sign distinguishes an initial negative block from positivity in every nonconstant degree.
+
+Let $0<x<1$ and set $y=1-x$. To a rectangle of $a$ columns and $b$ rows we assign the value
+\[
+ R_{a,b}(x)=\frac{(a+b-1)!}{(a-1)!(b-1)!}\,x^{a-1}y^{b-1}.
+\]
+Set $R_{0,b}=R_{a,0}=0$. For a partition $L$, define
+\[
+ S_L(x)=\sum_{q=1}^{\ell(L)}
+           \bigl(R_{L_q,q}(x)-R_{L_q,q-1}(x)\bigr),
+ \qquad S(x)=S_L(x)+S_U(x).
+\]
+This rule adds the rectangle values row by row and subtracts their overlaps; for instance, a hook gives $R_{a,1}+R_{1,b}-R_{1,1}$.
+
+\begin{theorem}\label{th:sign}
+Fix the two diagrams and let $m/N\to x\in(0,1)$ as $N\to\infty$.
+Then $N^2c(P)\to S(x)$.
+\begin{enumerate}
+\item If $S(x)>0$, eventually all coefficients in degrees $1,\ldots,N$
+are positive.
+\item If $S(x)<0$, eventually the signs in these degrees consist of a
+nonempty negative block followed by a positive block, possibly separated
+by one zero. The length $r_N$ of the negative block satisfies
+\[
+ r_N=\log_2\log N-\log_2\log\log N+O(1),
+\]
+where $\log$ without a subscript denotes the natural logarithm.
+There is exactly one positive root, and it lies in $(0,1)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The contribution of a rectangle}
+We first separate the unrestricted rectangle from the missing-matching corrections in factored form, and then compute the leading asymptotic contribution of each deleted cell.
+
+Write $F_h(t)=\prod_{i=1}^h(1+t/i)$, with $F_0=1$. The unrestricted order polynomial and the missing-matching corrections admit the factorisations
+\begin{equation}\label{eq:factor}
+ \Omega_P(t)=\frac{t^2}{mk}F_{m-1}(t)F_{k-1}(t)
+       +\frac{t}{N^2}\sum_{j=1}^D w_j F_{N-1-j}(t)F_j(-t),
+ \quad w_j=\frac{(-1)^{j-1}N^2j!D_j}{\fall{N}{j+1}}.
+\end{equation}
+Indeed, the second sum follows directly by factoring each lost binomial in~\eqref{eq:desc}. In particular, comparing linear terms gives $\sum_j w_j=N^2 c(P)$. For bounded $s$, there are only finitely many pairs of diagrams, so the degree bound on $D_j$ in the proof of Lemma~\ref{lem:degree} implies that the weights remain uniformly bounded. When $s=0$, the correction sum is empty.
+
+Put $x_N=m/N$ and $y_N=k/N$. For a deleted cell $(p,q)$, the number of increasing $j$-matchings passing through it is
+\begin{equation}\label{eq:cell}
+ \sum_{a+b=j-1}\binom{p-1}a\binom{k-q}a
+                         \binom{q-1}b\binom{m-p}b.
+\end{equation}
+The two binomial factors on each side choose the rows and columns on that side of the cell, and reversing both axes yields the same formula at the opposite corner. For $j\ge2$, a matching passing through two prescribed deleted cells has at most $j-2$ unmarked indices in the sense of Lemma~\ref{lem:degree}. Both indices are marked at the two prescribed positions, and comparison with the first prescribed cell marks at least one index at every other position. Counting each lost matching once per deleted cell it meets therefore changes $D_j$ by at most $O(N^{j-2})$. When $j=1$, the count is exact.
+
+It follows that $\sum_j w_j F_j(-t)$ agrees up to $O(N^{-1})$ in each coefficient with the sum over all deleted cells of the polynomials
+\[
+ g_{p,q}(t;x)=\sum_{a,b\ge0}(-1)^{a+b}
+ \frac{(a+b+1)!}{a!b!}\binom{p-1}a\binom{q-1}b
+ y^a x^b F_{a+b+1}(-t)
+\]
+evaluated at $x=x_N$. Here we have replaced the two binomials in~\eqref{eq:cell} involving $m,k$ by their leading terms, since both chain lengths tend to infinity in the limit calculation. Expanding by the binomial series gives the bivariate generating function
+\begin{align*}
+ \sum_{p,q\ge1}g_{p,q}(t;x)u^{p-1}v^{q-1}
+ &=\frac{1-t}{(1-u)(1-v)}
+   \left(1+\frac{yu}{1-u}+\frac{xv}{1-v}\right)^{t-2}\\
+ &=\frac{(1-t)(1-u)^{1-t}(1-v)^{1-t}}{(1-xu-yv)^{2-t}}.
+\end{align*}
+Indeed, $(a+b+1)!F_{a+b+1}(-t)=\prod_{i=1}^{a+b+1}(i-t)$. Dividing by $(1-u)(1-v)$ takes the two-dimensional prefix sums over rectangles. At $t=0$, the coefficient of $u^{a-1}v^{b-1}$ in this prefix-sum series is $R_{a,b}(x)$, so summing over rows proves
+\begin{equation}\label{eq:limit}
+ N^2c(P)=S(x_N)+O(N^{-1}).
+\end{equation}
+We will also use the derivative of this rectangle sum at $t=0$ in Section~\ref{sec:tworoots}.
+
+\subsection{Low degrees}
+When both chains grow proportionally, the product $F_{m-1}F_{k-1}$ in~\eqref{eq:factor} has roughly twice the harmonic sum of $F_{N-1-j}$. This doubling produces a factor of $2^r$ that eventually outweighs any negative linear term.
+
+Let $H_h=\sum_{i=1}^h1/i$ denote the harmonic numbers, and put $H=H_{N-1}$ and $B=H_{m-1}+H_{k-1}$. Set
+\[
+ Y_r=\frac{N^2r!}{H^r}[t^{r+1}]\Omega_P(t),\qquad
+ C_N=\sum_j w_j,\qquad K_N=-\sum_j H_jw_j.
+\]
+
+\begin{lemma}\label{lem:low}
+For bounded $s$ and $0\le r\le 4\log H$,
+\begin{equation}\label{eq:low}
+ Y_r=C_N+\frac{r}{H}K_N+O\left(\frac{r^2}{H^2}\right)
+ +\frac{N^2}{mkH}r\left(\frac BH\right)^{r-1}
+       \left(1+O\left(\frac{r^2}{H^2}\right)\right).
+\end{equation}
+For $r=0$ only $C_N$ remains.
+\end{lemma}
+\begin{proof}
+For any list of positive weights with sum $b$ and bounded sum of squares, the elementary symmetric function of degree $r$ satisfies
+\[
+ e_r=\frac{b^r}{r!}\bigl(1+O(r^2/b^2)\bigr).
+\]
+Indeed, $r!e_r/b^r$ is the probability that $r$ independent draws made with probabilities proportional to the weights have no repeated index, and a union bound on pairwise collisions yields the error term.
+
+For the product $F_{m-1}F_{k-1}$, the weights consist of the two lists of reciprocals, whose total sum is $B\ge H-O(1)$; applying the estimate above gives the final term of~\eqref{eq:low}. For $F_{N-1-j}$, the weights have sum $H+O(1/N)$. After multiplying by $r!/H^r$, the constant term of $F_j(-t)$ contributes $1+O(r^2/H^2)$, while its linear term contributes $-rH_j/H+O(r^2/H^2)$. Each term of degree $i\ge2$ contributes $O((r/H)^i)$ because $j$ is bounded. Substituting these estimates into~\eqref{eq:factor} proves the lemma.
+\end{proof}
+
+\subsection{Extending positivity to all higher degrees}
+We next show that once the unrestricted rectangle dominates the absolute correction bound in a single degree, it continues to do so in every higher degree.
+
+For each $1\le j\le\min(m,k)$, we claim that the ratios of corresponding coefficients of
+\[
+ t F_{m-1}F_{k-1}\quad\text{to}\quad F_{N-1-j}F_j
+\]
+are nondecreasing with the degree. To prove this, ignore positive scalar multipliers and compare the lists of linear factors $t+i$. Match the indices $0,\ldots,j-1$ in the numerator with $1,\ldots,j$ in the denominator. The remaining numerator indices are $1,\ldots,k-1$ and $j,\ldots,m-1$; arranged in this order, they are termwise at most $1,\ldots,N-1-j$, since $j\le k$.
+
+Now observe the effect of lowering a single index from $b$ to $a$, which replaces $(t+b)G$ by $(t+a)G$, where $G=\sum g_i t^i$ is the product of the remaining factors. The ratios $(g_{i-1}+ag_i)/(g_{i-1}+bg_i)$ increase weakly with $i$ by log-concavity of $g_i$ (Newton's inequalities). Lowering the positive indices first, introducing the zero index last, and multiplying the successive ratios proves the claim.
+
+Consequently, whenever the unrestricted term in~\eqref{eq:factor} exceeds the sum of the bounds obtained by replacing $w_j$ with $|w_j|$ and $F_j(-t)$ with $F_j(t)$ in one degree, it does so in every higher degree. When $\min(m,k)<\sqrt N$ and $N$ is sufficiently large, this dominance already holds in degree two: in the normalisation of Lemma~\ref{lem:low}, the unrestricted contribution there is $N^2/(mkH)\ge\sqrt N/H$, whereas the sum of the absolute correction bounds is $O(1)$.
+
+Otherwise $B/H\ge1.4$ for all large $N$, because the longer chain has at least $N/2$ elements. At $r_0=\lfloor4\log H\rfloor$, the unrestricted contribution in~\eqref{eq:low} tends to infinity since $4\log(1.4)>1$, while the absolute correction bounds still contribute only $O(1)$ by the same argument with $F_j(t)$ in place of $F_j(-t)$. Hence all coefficients from degree $r_0+1$ onward are positive.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:roots}]
+It remains to consider the regime $\min(m,k)\ge\sqrt N$ and degrees $0\le r\le r_0$. We show that the sequence $Y_r$ is strictly convex there for all sufficiently large $N$. Set $b=B/H\in[1.4,2]$. A direct calculation gives
+\[
+ \Delta^2(rb^{r-1})=b^{r-1}\bigl(r(b-1)^2+2b(b-1)\bigr).
+\]
+This expression is bounded below by a positive constant multiple of $(r+1)b^{r-1}$. In~\eqref{eq:low}, taking second differences annihilates the affine part. Restricting to $0\le r\le r_0-2$, the second difference of the additive error is $O((r+2)^2/H^2)$. For the final term, bounding each of the three errors in the second difference separately shows that its error contributes at most $O((r+2)^2/H^2)$ times the main second difference. Since $N^2/(mk)\ge4$, the main second difference is at least a positive constant multiple of $(r+1)b^{r-1}/H$, so the additive error is $O((r+2)/H)$ relative to it. Both relative errors tend to zero uniformly for $0\le r\le r_0-2$ because $r_0=O(\log H)$.
+
+Thus the indices with $Y_r<0$ form a single interval, possibly empty. When $\min(m,k)<\sqrt N$, only the linear coefficient can be negative, as shown above. In either case the coefficients have at most two sign changes, ignoring zeros, and Descartes' rule of signs gives the stated bound on positive roots.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:sign}]
+In this regime we have $B/H=2+O(1/H)$ and $C_N\to S(x)$. Uniformly across the low degrees,
+\[
+ Y_r=S(x)+o(1)+B_r(1+o(1)),\qquad B_r=\frac{N^2}{mkH}r2^{r-1}.
+\]
+When $S(x)>0$, this gives positivity in degrees $1,\ldots,N$ for all sufficiently large $N$. When $S(x)<0$, the sign is negative whenever $B_r\le0.8|S(x)|$ and positive whenever $B_r\ge1.2|S(x)|$, for all sufficiently large $N$. Because $B_{r+1}/B_r>2$ for all $r\ge1$, at most one index can lie between these two thresholds. The sign transition occurs where $r2^r$ has order $H$; taking logarithms gives $r+\log_2 r=\log_2 H+O(1)$, from which the stated length follows. Finally, the polynomial is negative just above zero and equals one at one, so the single sign change guarantees a unique positive root, lying in the unit interval.
+\end{proof}
+
+\subsection{Two roots with three generating relations}\label{sec:tworoots}
+When $S(x)$ vanishes, the next term in the expansion can make the order polynomial negative at points close to zero, even though the linear coefficient is positive and the polynomial is therefore positive immediately to the right of zero. We now give a construction using just three generating comparisons. The aim is to make $C_N$ small and positive while keeping $K_N$ sufficiently negative to outweigh the contribution of the full rectangle near zero. Taking the union of two overlapping rectangles creates a negative overlap term in $S$. Adding one cell at the opposite corner raises $S$ by one and lowers the limiting value of $K_N$ by one, allowing us to place a sign change of $S$ close to $x=1/2$, where $1/(x(1-x))$ is smallest.
+
+\begin{proof}[Proof of attainment in Theorem~\ref{th:roots}]
+Take $L$ to be the partition with 71 rows of length 200 followed by 129 rows of length 100, and take $U=(1)$. In chain notation, the three generating relations are
+\[
+ A_{200}<B_{k-70},\qquad A_{100}<B_{k-199},\qquad B_1<A_m.
+\]
+These impose $71\cdot200+129\cdot100+1=27{,}101$ cross-chain pairs. For all sufficiently long chains, the comparability graph is connected and the poset has width two.
+
+Let $K(x)$ be the sum over both diagrams of the derivatives at $t=0$ of $g_{p,q}(t;x)$, so that $K_N=K(x_N)+O(1/N)$ by the rectangle calculation above. For a single rectangle, this derivative is
+\[
+ K_{a,b}=-H_{a+b-1} R_{a,b}
+ +\sum_{i=1}^{a-1}\frac{R_{a-i,b}}i
+ +\sum_{i=1}^{b-1}\frac{R_{a,b-i}}i .
+\]
+Indeed, the derivative of the prefix-sum generating series at zero is
+\[
+ \frac{-1+\log(1-xu-yv)-\log(1-u)-\log(1-v)}
+      {(1-xu-yv)^2}.
+\]
+Applying the identity $[z^d](\log(1-z)-1)/(1-z)^2=-(d+1)H_{d+1}$ yields the displayed formula.
+
+Both $S$ and $K$ are obtained by applying the same signed sum $Z_{200,71}+Z_{100,200}-Z_{100,71}+Z_{1,1}$ to $R$ and $K$, respectively. On the interval $I=[0.5024,0.5025]$, direct rational evaluation gives
+\[
+ S(0.5024)>0.004,\qquad S(0.5025)<-0.0008,\qquad
+ K(x)<-5\quad(x\in I).
+\]
+To obtain the last bound uniformly across the interval, replace $(x,y)$ by $(0.5025,0.4976)$ in each positive rectangle term and by $(0.5024,0.4975)$ in each negative rectangle term. These monotonicity substitutions and the endpoint checks are reproduced in \path{checks/roots.py}.
+
+For each sufficiently large $N$, continuity yields a point $x\in I$ with $S(x)=H^{-2}$. Round $Nx$ to the nearest integer $m$ and set $k=N-m$. Because $S$ has bounded derivative on a neighbourhood of $I$, equation~\eqref{eq:limit} gives $C_N=H^{-2}+O(N^{-1})>0$. We also have $K_N\le-5+o(1)$ and $N^2/(mk)<4.1$ for all large $N$.
+
+Now evaluate~\eqref{eq:factor} at $t=1/(10H)$. Dividing out the common positive factor $tF_{N-1}(t)/N^2$ gives
+\[
+ \frac{N^2\Omega_P(t)}{t F_{N-1}(t)}
+ = C_N+t\left(K_N+\frac{N^2}{mk}e^{1/10}+o(1)\right).
+\]
+Here we used $F_{N-1-j}(t)/F_{N-1}(t)=1+O(t/N)$ for bounded $j$, together with $\log F_h(t)=tH_h+O(t^2)$ uniformly in $h$; in particular, the ratio $F_{m-1}(t)F_{k-1}(t)/F_{N-1}(t)$ tends to $e^{1/10}$. Since $4.1e^{1/10}<5$ and $C_N=o(t)$, the displayed value is negative for all large sizes. On the other hand, the polynomial is positive just to the right of zero and equals one at one. By the intermediate value theorem, there is a root on each side of $1/(10H)$ in $(0,1)$. The upper bound then forces both roots to be simple and excludes any other positive real root.
+\end{proof}
+
+\section{Ehrhart positivity}\label{sec:ehr}
+Shifting the order polynomial by one has a uniform stabilising effect, even when the proportion $m/N$ approaches zero or one. Write $G\preceq H$ when $H-G$ has nonnegative coefficients, and write $|G|_{\rm c}$ for the polynomial obtained by taking the absolute value of every coefficient.
+
+\begin{theorem}\label{th:ehr}
+For any two chains with $s\ge1$ comparable pairs between them,
+\[
+ |E_P-F_m F_k|_{\rm c}
+ \preceq \left(\sum_{j=1}^{\min(m,k)}\frac{D_j}{\binom Nj}\right) F_m F_k
+ \preceq \frac{s^2 2^{s-1}}{N} F_m F_k.
+\]
+In particular, $E_P$ has strictly positive coefficients if $N>s^2 2^{s-1}$.
+\end{theorem}
+\begin{proof}
+We first bound each shifted missing-matching binomial:
+\[
+ \left|\binom{t+N-j}{N}\right|_{\rm c}
+ \preceq \frac{(j-1)!}{\fall Nj}\,t F_{j-1}(t)F_{N-j}(t).
+\]
+Since $t\preceq j(1+t/j)$, the polynomial product on the right (without its scalar factor) is bounded above by $jF_j F_{N-j}\preceq jF_m F_k$. For the latter inequality, observe that the factors of $F_{m}/F_j$ have denominators $j+1,\ldots,m$, which are termwise no larger than the corresponding denominators $k+1,\ldots,N-j$ in $F_{N-j}/F_k$. This gives the first bound.
+
+Next, for any deleted corner cell $(p,q)$, the product $\binom{k-q}a\binom{m-p}b$ in~\eqref{eq:cell} is at most $\binom{N-1}{j-1}$, while summing the remaining binomial factors gives $\binom{p+q-2}{j-1}$. Thus each deleted cell contributes at most $(j/N)\binom{p+q-2}{j-1}$ to the union bound for $D_j/\binom Nj$. Summing over $j\le s$ and over the $s$ deleted cells, using $p+q-1\le s$, proves the second bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Section~\ref{sec:eight} gives the lower bound and the classification of the eight-pair exceptions. For each exceptional hook, the negative value of $S(1/2)$ produces arbitrarily long negative blocks by Theorem~\ref{th:sign}, and Theorem~\ref{th:ehr} gives strict Ehrhart positivity for all sufficiently large sizes.
+\end{proof}
+
+\section{The 43-element example in every larger size}\label{sec:Q}
+
+In Figure~\ref{fig:patterns}, the diagram for $Q$ is a $13$ by $4$ rectangle with one additional cell. Letting $m/N\to x$, our limit formula gives
+\[
+ S(x)=7280 x^{12}(1-x)^3+5(1-x)^4-4(1-x)^3.
+\]
+This polynomial is positive at $1/2$ but negative at $1/3$. Thus simply growing the two chains at the same rate eventually loses the counterexample, whereas growing the second chain twice as fast preserves it from the outset.
+
+\begin{theorem}\label{th:all}
+For each $N\ge43$, write $N=43+3z+r$ with $z\ge0$ and
+$r\in\{0,1,2\}$. Take $m=22+z$, $k=21+2z+r$, and impose
+\[
+ A_1<B_{k-4},\qquad A_{13}<B_{k-3}.
+\]
+Then $c(P)<0$ and every coefficient of $E_P$ is positive. The number
+of negative coefficients of $\Omega_P$ tends to infinity with $N$.
+\end{theorem}
+
+\begin{proof}[Proof of the assertions about $\Omega_P$]
+Here $D=16$, so by Lemma~\ref{lem:degree} the function $T_r(z)=T(22+z,21+2z+r)$ is a polynomial of degree at most 15. For each $r$, all sixteen forward differences $\Delta^i T_r(0)$, $0\le i\le15$, are strictly negative. These 48 signs are computed by the row recurrence of Section~\ref{sec:eight} in the function \texttt{panova\_example} of \path{checks/threshold.py}; for example, $T_0(0)=-98847068459876352000$, which recovers the value of $c(Q)$ in the introduction. The Newton expansion therefore gives negativity for every $z\ge0$. Finally, $S(1/3)=-2776112/14348907$, so Theorem~\ref{th:sign} applies and shows that the number of negative coefficients tends to infinity.
+\end{proof}
+
+To establish Ehrhart positivity at every size rather than merely asymptotically, we use the fact that only one extra cell was deleted from the board of a single cross-chain comparison. The following proposition applies to any rectangle with such an extra cell.
+
+\begin{proposition}\label{prop:cell}
+Let $2\le a\le m$, $1\le h<k$. The two relations
+$A_1<B_h$ and $A_a<B_{h+1}$ give a strictly positive Ehrhart
+polynomial in every degree $0,\ldots,N$.
+\end{proposition}
+
+\begin{proof}
+We first recall the single-comparison formula of Correia~\cite[Lemma~4.1]{Cor}. For chains of lengths $m',k'$ with only the single relation $A_p<B_{k'-q+1}$ imposed, the linear coefficient is
+\[
+ \frac{\binom{m'-1}{p-1}\binom{k'-1}{q-1}}
+ {(m'+k')\binom{m'+k'-1}{p+q-1}}>0.
+\]
+Because every order ideal and filter in this case inherits at most one generating comparison, their order polynomials have nonnegative coefficients.
+
+Substituting $t+1$ into the derivative identity of Section~\ref{sec:eight} yields
+\begin{equation}\label{eq:deriv}
+ E'_P(t)=\sum_{I\ne\varnothing} c(I) E_{P\setminus I}(t).
+\end{equation}
+We induct on $N$. Every proper filter either has at most one generating comparison or again has the displayed form on shorter chains; hence each polynomial $E_{P\setminus I}$ on the right has nonnegative coefficients by induction. Only order ideals containing both $A_a$ and $B_{h+1}$ can have $c(I)<0$. Any such ideal has chain lengths $a+i,h+j$ with $i\ge0$, $j\ge1$. Set $l=a+h$ and $n=l+i+j$.
+
+Compared to the relation $A_a<B_{h+1}$ alone, such an ideal loses exactly one additional cell, in row $h$ and column $1$. Any increasing matching passing through this cell has no predecessor, and all of its successors lie in an $i$ by $j$ rectangle. By~\eqref{eq:numer}, the resulting change in the linear coefficient is
+\[
+ \frac1{n(n-1)}\sum_{v=0}^{\min(i,j)}(-1)^v(v+1)
+              \frac{\binom iv\binom jv}{\binom{n-2}v}
+ =\frac{\Pr(X=0)-\Pr(X=1)}{n(n-1)},
+\]
+where $X$ is the intersection size of a fixed $i$-set and a uniformly random $j$-subset of an $(n-2)$-set. Indeed, the fraction in the sum equals $\mathbb E\binom Xv$, and evaluating the alternating sum at fixed $X$ follows from the binomial theorem. The total magnitude of all negative values $c(I)$ is therefore bounded by
+\begin{align*}
+ \sum_{j\ge1}\sum_{i\ge1}\frac{i\binom{l+j-2}{j-1}}
+                      {n(n-1)\binom{n-2}j}
+ &=\sum_{j\ge1}\frac{1}{(j+1)(l+j-1)}
+ \le\sum_{j\ge1}\frac{1}{(j+1)(j+2)}=\frac12.
+\end{align*}
+To verify the equality, rewrite the summand on the left as a beta integral:
+\[
+ \frac{i}{j+1}\binom{l+j-2}{j-1}
+ \int_0^1 u^{l+i-2}(1-u)^{j+1}\,du .
+\]
+Summing via $\sum_{i\ge1}iu^i=u/(1-u)^2$ and evaluating the remaining beta integral yields the right-hand side.
+
+Finally, consider the ideal $\{A_1\}$ in~\eqref{eq:deriv}, which contributes $E_{P'}$ with $P'=P\setminus\{A_1\}$. This poset has only one generating comparison, and for every potentially negative ideal $I$, the filter $P\setminus I$ is also a filter of $P'$. For any finite poset $V$,
+\[
+ E_V(t)=\sum_{F\text{ a filter of }V}\Omega_F(t),
+\]
+by separating the elements mapped to $1$, with the empty filter term equal to $1$. Since every filter of $P\setminus I$ is a filter of $P'$ and all summands for $P'$ have nonnegative coefficients, we have $E_{P\setminus I}\preceq E_{P'}$. Combining this with the bound above gives $E'_P\succeq E_{P'}/2$. Because $\Omega_{P'}$ has nonnegative coefficients and a positive leading coefficient, $E_{P'}$ is strictly positive in every degree through $N-1$. Integrating and noting that $E_P(0)=1$ completes the induction.
+\end{proof}
+
+Taking $a=13$ and $h=k-4$ proves the remaining assertion of Theorem~\ref{th:all}.
+
+For the family of Correia~\cite[Theorem~1(ii)]{Cor}, both chains have length $n$ and the generating relations are $b_1<a_{n-2}$ and $b_{10}<a_{n-1}$. Correia proves that the linear coefficient is negative for $n\ge1000$ and that the Ehrhart coefficients are positive for $n\ge50{,}000$. Exchanging the names of the two chains gives the case $a=10$, $h=n-2$, $m=k=n$ of Proposition~\ref{prop:cell}. Thus the Ehrhart coefficients are positive for every $n\ge10$.
+
+\section*{Open questions}
+We do not know whether the order polynomial of a width-two poset can have three distinct roots in $(0,1)$. Theorem~\ref{th:roots} implies that in any sequence of such posets of increasing size, the minimum number of cross-chain pairs over all two-chain decompositions must tend to infinity. We also do not know whether every width-two order polytope has an Ehrhart polynomial with positive coefficients. By Theorem~\ref{th:ehr}, any sequence of counterexamples of increasing size would also require the minimum number of cross-chain pairs to tend to infinity.
+
+\section*{Verification and declarations}
+The accompanying script \path{checks/threshold.py} uses exact integer and rational arithmetic. For the second count, it represents each order ideal by its two prefix lengths. Starting with unit mass at the empty ideal, each step replaces the mass at an ideal by the sum over all of its subideals, including itself; after $t$ steps, the mass at the full ideal equals $\Omega_P(t)$. Taking successive differences at zero then gives $c(P)=\sum_{j=1}^N(-1)^{j-1}\Delta^j\Omega_P(0)/j$. Of 11,243 distinct inputs, 286 have overlapping corner diagrams and are excluded, and the two calculations of $c(P)$ agree on all 10,957 remaining inputs. Table~\ref{tab:certificate} counts entries in the interpolations, for which some inputs are used more than once.
+
+\medskip\noindent\textbf{Data availability.}
+The electronic supplementary material contains the Python scripts, which
+use only the standard library, and their expected output.
+The script \path{checks/threshold.py} checks the threshold and the family
+in Theorem~\ref{th:all}, and \path{checks/roots.py} verifies the
+rational bounds in Section~\ref{sec:tworoots}. A separate implementation
+in \path{checks/crosscheck.py} tests the nonexceptional patterns for
+chain lengths up to $20$, both hook transitions, the examples of
+Theorem~\ref{th:all} through size $81$ and the single-comparison
+formula. No external data are required.
+
+\medskip\noindent\textbf{Use of AI.}
+In December 2026, the authors used ChatGPT (GPT-6.3 Astra) for language
+editing, mathematical formulations, consistency checks and assistance with
+proofs. The authors independently verified all proofs, computations and
+citations and take full responsibility for the content.
+
+\medskip\noindent\textbf{Ethics.}
+This work did not require ethical approval.
+
+\medskip\noindent\textbf{Acknowledgements.}
+We thank Greta Panova for confirming the $43$-element example in September
+2026 (personal communication). R.A.R.\ thanks A.~J.~Peterson for guidance
+on ethical considerations and norms surrounding the use of AI in
+mathematical research.
+
+\medskip\noindent\textbf{Funding and competing interests.}
+No funding was received for this work. The authors have no relevant
+financial or non-financial interests to disclose.
+
+\begin{thebibliography}{9}
+\bibitem{Stanley} R.~P.~Stanley, \emph{Two poset polytopes},
+Discrete Comput. Geom. \textbf{1} (1986), 9--23.
+\bibitem{FMP} L.~Ferroni, A.~H.~Morales and G.~Panova,
+\emph{Skew shapes, Ehrhart positivity, and beyond},
+\href{https://doi.org/10.1112/plms.70204}{Proc. Lond. Math. Soc. \textbf{133} (2026), e70204}.
+\bibitem{Koi} A.~Koide,
+\emph{Zeros and coefficient signs of order polynomials},
+\href{https://doi.org/10.6084/m9.figshare.35232985.v1}{Figshare 35232985.v1} (2026).
+\bibitem{Bad} E.~Badalov,
+\emph{Negative linear coefficients in order polynomials of width-two posets},
+\href{https://doi.org/10.6084/m9.figshare.35214394.v2}{Figshare 35214394.v2} (2026).
+\bibitem{Cor} T.~Correia,
+\emph{Order polynomial positivity for width-two posets, shifted skew shapes,
+and periodic skew diagrams}, \href{https://doi.org/10.5281/zenodo.25343714}{Zenodo 25343714} (2026).
+\bibitem{AJ} P.~Alexandersson and A.~Jal,
+\emph{Rook matroids and log-concavity of $P$-Eulerian polynomials},
+\href{https://arxiv.org/abs/2410.00127}{arXiv:2410.00127} (2024).
+\bibitem{EC} R.~P.~Stanley, \emph{Enumerative Combinatorics, Volume 1},
+2nd ed., Cambridge University Press, 2012.
+\end{thebibliography}
+\end{document}

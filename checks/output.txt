@@ -1,0 +1,30 @@
+pairs  patterns  regions  strips  points  entries
+1 2 4 0 0 4
+2 5 10 2 0 28
+3 10 20 8 0 100
+4 20 40 22 2 290
+5 36 72 52 8 704
+6 65 130 112 29 1635
+7 110 220 224 72 3372
+8 177 354 428 178 6468
+(5, 1, 1, 1) leading constant -3/16 first negative square 54 linear coefficient -4573/19135541880
+(6, 1, 1) leading constant -1/16 first negative square 139 linear coefficient -289/66484092675
+Q: linear coefficient -2098/3179576907 all higher coefficients positive
+residue 0 all 16 differences negative, limit -2776112/14348907
+residue 1 all 16 differences negative, limit -2776112/14348907
+residue 2 all 16 differences negative, limit -2776112/14348907
+11243 distinct inputs, 286 overlapping diagrams excluded
+matching and ideal counts agree on 10957 valid inputs
+two-root construction: S(0.5024)>0.004, S(0.5025)<-0.0008, K<-5 on interval
+1 cross-chain pairs: 798 nonexceptional boards with chains up to 20, all linear coefficients positive
+2 cross-chain pairs: 1913 nonexceptional boards with chains up to 20, all linear coefficients positive
+3 cross-chain pairs: 3670 nonexceptional boards with chains up to 20, all linear coefficients positive
+4 cross-chain pairs: 7068 nonexceptional boards with chains up to 20, all linear coefficients positive
+5 cross-chain pairs: 12256 nonexceptional boards with chains up to 20, all linear coefficients positive
+6 cross-chain pairs: 21390 nonexceptional boards with chains up to 20, all linear coefficients positive
+7 cross-chain pairs: 34982 nonexceptional boards with chains up to 20, all linear coefficients positive
+8 cross-chain pairs: 54813 nonexceptional boards with chains up to 20, all linear coefficients positive
+hook (5, 1, 1, 1): positive at length 53, -4573/19135541880 at length 54
+hook (6, 1, 1): positive at length 138, -289/66484092675 at length 139
+Q: linear coefficient -2098/3179576907; sizes 43..81: negative linear coefficient and positive Ehrhart polynomial in all 39 cases
+single-comparison formula: exact match in 5940 cases
